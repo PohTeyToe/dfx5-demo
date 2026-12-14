@@ -1,0 +1,126 @@
+{
+ "source": "Banking77 train split",
+ "seed": 20261211,
+ "items": [
+  {
+   "id": "p01232",
+   "train_index": 1232,
+   "text": "Will the system automatically update once there is no more money left?",
+   "label": "automatic_top_up"
+  },
+  {
+   "id": "p01697",
+   "train_index": 1697,
+   "text": "I tried entering my pin several times incorrectly. Why isn't my pin working?",
+   "label": "pin_blocked"
+  },
+  {
+   "id": "p02066",
+   "train_index": 2066,
+   "text": "Isn't my top-up supposed to mean its complete?",
+   "label": "pending_top_up"
+  },
+  {
+   "id": "p02335",
+   "train_index": 2335,
+   "text": "I tried to withdraw $100, all it gave me was $20.",
+   "label": "wrong_amount_of_cash_received"
+  },
+  {
+   "id": "p02342",
+   "train_index": 2342,
+   "text": "I didn't get the correct amount of money from the ATM machine",
+   "label": "wrong_amount_of_cash_received"
+  },
+  {
+   "id": "p02410",
+   "train_index": 2410,
+   "text": "I tried to withdraw some money from an ATM this morning but wasn't able to get the amount of cash I needed. The amount in the app says what I was trying to withdraw was deducted, but I don't have any money. What do I do about this?",
+   "label": "wrong_amount_of_cash_received"
+  },
+  {
+   "id": "p03374",
+   "train_index": 3374,
+   "text": "My balance was not updated with my checque or cash deposit.",
+   "label": "balance_not_updated_after_cheque_or_cash_deposit"
+  },
+  {
+   "id": "p03479",
+   "train_index": 3479,
+   "text": "I made a cash deposit to my account but it is not there",
+   "label": "balance_not_updated_after_cheque_or_cash_deposit"
+  },
+  {
+   "id": "p03527",
+   "train_index": 3527,
+   "text": "I am seeing in the App a payment that its not mine",
+   "label": "card_payment_not_recognised"
+  },
+  {
+   "id": "p04741",
+   "train_index": 4741,
+   "text": "I might have been charged on my debit statement by fraud.",
+   "label": "direct_debit_payment_not_recognised"
+  },
+  {
+   "id": "p04777",
+   "train_index": 4777,
+   "text": "How do I get a refund for an unauthorized direct debit payment?",
+   "label": "direct_debit_payment_not_recognised"
+  },
+  {
+   "id": "p05531",
+   "train_index": 5531,
+   "text": "Hello, i'd like to inform you of an issue i'm currently experiencing. The goods i have ordered from your website have still not arrived yet; it has been over 3 weeks. I would like to be issued a refund swiftly and be redirected to more competent people. Thank you for your assistance.",
+   "label": "request_refund"
+  },
+  {
+   "id": "p05824",
+   "train_index": 5824,
+   "text": "Where is the refund on my statement?",
+   "label": "Refund_not_showing_up"
+  },
+  {
+   "id": "p06579",
+   "train_index": 6579,
+   "text": "Where did my deposit for my source of funds come from?",
+   "label": "verify_source_of_funds"
+  },
+  {
+   "id": "p06737",
+   "train_index": 6737,
+   "text": "I bought something and already paid for it but now I don't see it.",
+   "label": "reverted_card_payment?"
+  },
+  {
+   "id": "p07070",
+   "train_index": 7070,
+   "text": "I really was trying to complete this exhange. I was trying to purchase some crypto but the app won't allow me to do it. Can you tell me what's going on here?",
+   "label": "beneficiary_not_allowed"
+  },
+  {
+   "id": "p07917",
+   "train_index": 7917,
+   "text": "How do I go about ordering another card?",
+   "label": "getting_spare_card"
+  },
+  {
+   "id": "p07920",
+   "train_index": 7920,
+   "text": "Are extra cards free?",
+   "label": "getting_spare_card"
+  },
+  {
+   "id": "p08102",
+   "train_index": 8102,
+   "text": "I would like a card please.",
+   "label": "order_physical_card"
+  },
+  {
+   "id": "p09876",
+   "train_index": 9876,
+   "text": "How do I get a card if I live in the US?",
+   "label": "country_support"
+  }
+ ]
+}

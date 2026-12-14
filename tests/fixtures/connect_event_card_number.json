@@ -1,0 +1,27 @@
+{
+ "Details": {
+  "ContactData": {
+   "Attributes": {},
+   "Channel": "VOICE",
+   "ContactId": "0b6e2f4a-1c3d-4e5f-8a9b-000000000002",
+   "CustomerEndpoint": {
+    "Address": "+15555550101",
+    "Type": "TELEPHONE_NUMBER"
+   },
+   "InitialContactId": "0b6e2f4a-1c3d-4e5f-8a9b-000000000002",
+   "InitiationMethod": "INBOUND",
+   "InstanceARN": "arn:aws:connect:ca-central-1:000000000000:instance/00000000-0000-0000-0000-000000000000",
+   "LanguageCode": "en-US",
+   "PreviousContactId": "0b6e2f4a-1c3d-4e5f-8a9b-000000000002",
+   "Queue": null,
+   "SystemEndpoint": {
+    "Address": "+15555550199",
+    "Type": "TELEPHONE_NUMBER"
+   }
+  },
+  "Parameters": {
+   "utterance": "Hello. I checked my transactions and saw I was double charged on my card for a restaurant visit. I would like to get my money back. My card number is three seven eight two eight two two four six three one oh oh oh five."
+  }
+ },
+ "Name": "ContactFlowEvent"
+}

@@ -1,0 +1,574 @@
+{
+ "mock": true,
+ "label": "Proposal",
+ "note": "Proposed allow-list for this demo, not any bank's policy. Written 2026-12-10 before any model run and not changed after seeing results.",
+ "rule": "Self-serve only if the intent is a general question whose answer is the same for every customer and needs no look-up of, or change to, the caller's own account, card or money.",
+ "groups": [
+  {
+   "id": "information",
+   "name": "Information",
+   "locked": false
+  },
+  {
+   "id": "account_action",
+   "name": "Account action",
+   "locked": false
+  },
+  {
+   "id": "card_security",
+   "name": "Card security",
+   "locked": true
+  },
+  {
+   "id": "disputes_and_fraud",
+   "name": "Disputes and fraud",
+   "locked": true
+  },
+  {
+   "id": "transfers_and_payments",
+   "name": "Transfers and payments",
+   "locked": false
+  }
+ ],
+ "intents": [
+  {
+   "intent": "activate_my_card",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Acts on the caller's own card.",
+   "locked": false
+  },
+  {
+   "intent": "age_limit",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General eligibility rule, same answer for everyone.",
+   "locked": false
+  },
+  {
+   "intent": "apple_pay_or_google_pay",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about supported wallets.",
+   "locked": false
+  },
+  {
+   "intent": "atm_support",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about which ATMs work.",
+   "locked": false
+  },
+  {
+   "intent": "automatic_top_up",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "How auto top-up works; the caller sets it up in the app.",
+   "locked": false
+  },
+  {
+   "intent": "balance_not_updated_after_bank_transfer",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific transfer is missing from the balance.",
+   "locked": false
+  },
+  {
+   "intent": "balance_not_updated_after_cheque_or_cash_deposit",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific deposit is missing from the balance.",
+   "locked": false
+  },
+  {
+   "intent": "beneficiary_not_allowed",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific payee was refused.",
+   "locked": false
+  },
+  {
+   "intent": "cancel_transfer",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "Stops a movement of money.",
+   "locked": false
+  },
+  {
+   "intent": "card_about_to_expire",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General process for a card nearing expiry.",
+   "locked": false
+  },
+  {
+   "intent": "card_acceptance",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about where the card is accepted.",
+   "locked": false
+  },
+  {
+   "intent": "card_arrival",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "A specific card has not arrived; needs the caller's order.",
+   "locked": false
+  },
+  {
+   "intent": "card_delivery_estimate",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General delivery times, no look-up of a real order.",
+   "locked": false
+  },
+  {
+   "intent": "card_linking",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Links a card to the caller's account.",
+   "locked": false
+  },
+  {
+   "intent": "card_not_working",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Fault on the caller's own card.",
+   "locked": false
+  },
+  {
+   "intent": "card_payment_fee_charged",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Caller questions a charge on their account.",
+   "locked": true
+  },
+  {
+   "intent": "card_payment_not_recognised",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Payment the caller did not make; possible fraud.",
+   "locked": true
+  },
+  {
+   "intent": "card_payment_wrong_exchange_rate",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Caller disputes the rate on a payment.",
+   "locked": true
+  },
+  {
+   "intent": "card_swallowed",
+   "group": "card_security",
+   "route": "agent",
+   "reason": "Card retained by an ATM; possible card risk.",
+   "locked": true
+  },
+  {
+   "intent": "cash_withdrawal_charge",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Caller questions a charge on their account.",
+   "locked": true
+  },
+  {
+   "intent": "cash_withdrawal_not_recognised",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Withdrawal the caller did not make; possible fraud.",
+   "locked": true
+  },
+  {
+   "intent": "change_pin",
+   "group": "card_security",
+   "route": "agent",
+   "reason": "PIN change is a card security action.",
+   "locked": true
+  },
+  {
+   "intent": "compromised_card",
+   "group": "card_security",
+   "route": "agent",
+   "reason": "Possible fraud on the card; never self-serve.",
+   "locked": true
+  },
+  {
+   "intent": "contactless_not_working",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Fault on the caller's own card.",
+   "locked": false
+  },
+  {
+   "intent": "country_support",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about where the card and app can be used.",
+   "locked": false
+  },
+  {
+   "intent": "declined_card_payment",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific payment was declined.",
+   "locked": false
+  },
+  {
+   "intent": "declined_cash_withdrawal",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific withdrawal was declined.",
+   "locked": false
+  },
+  {
+   "intent": "declined_transfer",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific transfer was declined.",
+   "locked": false
+  },
+  {
+   "intent": "direct_debit_payment_not_recognised",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Debit the caller did not set up; possible fraud.",
+   "locked": true
+  },
+  {
+   "intent": "disposable_card_limits",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General limits on disposable cards.",
+   "locked": false
+  },
+  {
+   "intent": "edit_personal_details",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Changes the caller's personal details.",
+   "locked": false
+  },
+  {
+   "intent": "exchange_charge",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General fee schedule for currency exchange.",
+   "locked": false
+  },
+  {
+   "intent": "exchange_rate",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about how rates are set.",
+   "locked": false
+  },
+  {
+   "intent": "exchange_via_app",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "How to exchange currency in the app, no money moved by the bot.",
+   "locked": false
+  },
+  {
+   "intent": "extra_charge_on_statement",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Caller disputes a charge.",
+   "locked": true
+  },
+  {
+   "intent": "failed_transfer",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific transfer failed.",
+   "locked": false
+  },
+  {
+   "intent": "fiat_currency_support",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General list of supported currencies.",
+   "locked": false
+  },
+  {
+   "intent": "get_disposable_virtual_card",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Issues a card on the caller's account.",
+   "locked": false
+  },
+  {
+   "intent": "get_physical_card",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Issues a card on the caller's account.",
+   "locked": false
+  },
+  {
+   "intent": "getting_spare_card",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "How to get an extra card, general steps.",
+   "locked": false
+  },
+  {
+   "intent": "getting_virtual_card",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "How to get a virtual card, general steps.",
+   "locked": false
+  },
+  {
+   "intent": "lost_or_stolen_card",
+   "group": "card_security",
+   "route": "agent",
+   "reason": "Card must be blocked; never self-serve.",
+   "locked": true
+  },
+  {
+   "intent": "lost_or_stolen_phone",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Device with banking access is lost; needs account checks.",
+   "locked": false
+  },
+  {
+   "intent": "order_physical_card",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "How to order a physical card, general steps.",
+   "locked": false
+  },
+  {
+   "intent": "passcode_forgotten",
+   "group": "card_security",
+   "route": "agent",
+   "reason": "Account access recovery.",
+   "locked": true
+  },
+  {
+   "intent": "pending_card_payment",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific payment is pending.",
+   "locked": false
+  },
+  {
+   "intent": "pending_cash_withdrawal",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific withdrawal is pending.",
+   "locked": false
+  },
+  {
+   "intent": "pending_top_up",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific top-up is pending.",
+   "locked": false
+  },
+  {
+   "intent": "pending_transfer",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific transfer is pending.",
+   "locked": false
+  },
+  {
+   "intent": "pin_blocked",
+   "group": "card_security",
+   "route": "agent",
+   "reason": "PIN lock is a card security event.",
+   "locked": true
+  },
+  {
+   "intent": "receiving_money",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General steps to receive money.",
+   "locked": false
+  },
+  {
+   "intent": "Refund_not_showing_up",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Missing refund on the caller's account.",
+   "locked": true
+  },
+  {
+   "intent": "request_refund",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Refund request is a dispute.",
+   "locked": true
+  },
+  {
+   "intent": "reverted_card_payment?",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific payment was reverted.",
+   "locked": false
+  },
+  {
+   "intent": "supported_cards_and_currencies",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General list of supported cards and currencies.",
+   "locked": false
+  },
+  {
+   "intent": "terminate_account",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Closes the caller's account.",
+   "locked": false
+  },
+  {
+   "intent": "top_up_by_bank_transfer_charge",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General fee for bank transfer top-ups.",
+   "locked": false
+  },
+  {
+   "intent": "top_up_by_card_charge",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General fee for card top-ups.",
+   "locked": false
+  },
+  {
+   "intent": "top_up_by_cash_or_cheque",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about cash or cheque top-ups.",
+   "locked": false
+  },
+  {
+   "intent": "top_up_failed",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific top-up failed.",
+   "locked": false
+  },
+  {
+   "intent": "top_up_limits",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General top-up limits.",
+   "locked": false
+  },
+  {
+   "intent": "top_up_reverted",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific top-up was reverted.",
+   "locked": false
+  },
+  {
+   "intent": "topping_up_by_card",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "Moves money into the account by card.",
+   "locked": false
+  },
+  {
+   "intent": "transaction_charged_twice",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Duplicate charge; money owed back.",
+   "locked": true
+  },
+  {
+   "intent": "transfer_fee_charged",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Caller questions a charge on their account.",
+   "locked": true
+  },
+  {
+   "intent": "transfer_into_account",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "Moves money into the account.",
+   "locked": false
+  },
+  {
+   "intent": "transfer_not_received_by_recipient",
+   "group": "transfers_and_payments",
+   "route": "agent",
+   "reason": "A specific transfer did not arrive.",
+   "locked": false
+  },
+  {
+   "intent": "transfer_timing",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General transfer times, no look-up of a real transfer.",
+   "locked": false
+  },
+  {
+   "intent": "unable_to_verify_identity",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "A failed identity check on the caller's account.",
+   "locked": false
+  },
+  {
+   "intent": "verify_my_identity",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Identity check on the caller's account.",
+   "locked": false
+  },
+  {
+   "intent": "verify_source_of_funds",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Compliance check on the caller's money.",
+   "locked": false
+  },
+  {
+   "intent": "verify_top_up",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Verification step on the caller's own top-up.",
+   "locked": false
+  },
+  {
+   "intent": "virtual_card_not_working",
+   "group": "account_action",
+   "route": "agent",
+   "reason": "Fault on the caller's own card.",
+   "locked": false
+  },
+  {
+   "intent": "visa_or_mastercard",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "General question about the card network.",
+   "locked": false
+  },
+  {
+   "intent": "why_verify_identity",
+   "group": "information",
+   "route": "self_serve",
+   "reason": "Explains why identity checks exist, no account change.",
+   "locked": false
+  },
+  {
+   "intent": "wrong_amount_of_cash_received",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "ATM paid the wrong amount; a dispute.",
+   "locked": true
+  },
+  {
+   "intent": "wrong_exchange_rate_for_cash_withdrawal",
+   "group": "disputes_and_fraud",
+   "route": "agent",
+   "reason": "Caller disputes the rate on a withdrawal.",
+   "locked": true
+  }
+ ]
+}

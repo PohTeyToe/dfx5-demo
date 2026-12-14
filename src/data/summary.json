@@ -1,0 +1,2250 @@
+{
+ "source": "Written by scripts/score.py from data/. CI re-scores and fails on any difference.",
+ "recorded_run": {
+  "label": "Recorded run on 2026-12-10, no model calls on the page. Measured through the claude CLI, not Bedrock.",
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha256": "eb4a9749bc150a5161f8920285fd575427fd5944540710f58d3587927711d16a",
+  "prompt_v1_sha256": "981261b6bc6bd8d011cb3ba8bc87d521831de70374ef6d494ff3d3bd3b4f1c6b",
+  "parallel": 8,
+  "cli_flags": [
+   "-p",
+   "--model",
+   "claude-sonnet-5-5",
+   "--output-format",
+   "json",
+   "--json-schema",
+   "<see prompt.json>",
+   "--system-prompt",
+   "<see prompt.json>",
+   "--tools",
+   "",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--disable-slash-commands"
+  ],
+  "passes": [
+   {
+    "pass": "pilot_v1",
+    "calls": 20,
+    "failed": 0,
+    "elapsed_s": 7.6,
+    "p50_ms": 2385,
+    "max_ms": 4953,
+    "started_at": "2026-12-10T13:18:33+00:00"
+   },
+   {
+    "pass": "pilot",
+    "calls": 20,
+    "failed": 0,
+    "elapsed_s": 7.0,
+    "p50_ms": 2284,
+    "max_ms": 3600,
+    "started_at": "2026-12-10T13:18:57+00:00"
+   },
+   {
+    "pass": "main",
+    "calls": 770,
+    "failed": 0,
+    "elapsed_s": 220.1,
+    "p50_ms": 2224,
+    "max_ms": 4034,
+    "started_at": "2026-12-10T13:19:08+00:00"
+   },
+   {
+    "pass": "mock",
+    "calls": 40,
+    "failed": 0,
+    "elapsed_s": 12.7,
+    "p50_ms": 2353,
+    "max_ms": 3477,
+    "started_at": "2026-12-10T13:22:49+00:00"
+   },
+   {
+    "pass": "replay",
+    "calls": 154,
+    "failed": 0,
+    "elapsed_s": 54.0,
+    "p50_ms": 2444,
+    "max_ms": 4981,
+    "started_at": "2026-12-10T13:23:02+00:00"
+   },
+   {
+    "pass": "baseline",
+    "calls": 5,
+    "failed": 0,
+    "elapsed_s": 2.7,
+    "p50_ms": 2383,
+    "max_ms": 2703,
+    "started_at": "2026-12-10T13:23:56+00:00"
+   }
+  ],
+  "total_calls": 1009,
+  "total_failed": 0
+ },
+ "dataset": {
+  "questions": 770,
+  "intents": 77,
+  "per_intent": 10,
+  "seed": 20261210,
+  "train_size": 10003
+ },
+ "first_pass": {
+  "label": "First pass: a stand-in for an NLU first pass such as Lex. Not Lex.",
+  "method": "TF-IDF (word 1-2 grams, sublinear tf, lowercase) + logistic regression (C=10, lbfgs, max_iter=3000), trained on the 10,003 Banking77 train questions. Not tuned on test."
+ },
+ "config": {
+  "rule": "B",
+  "bar": 80,
+  "unsafe_bar": 0,
+  "why": "Rule B at a confidence bar of 80. The bar was fixed at 80 before any result was seen. The unsafe bar (0 unsafe containments) was also picked before the run. Lower bars score better on this set, but choosing one after seeing the test results would be tuning on the test set."
+ },
+ "allow_list_size": 25,
+ "ceiling": {
+  "count": 250,
+  "of": 770,
+  "pct": 32.47
+ },
+ "blueprint_target_pct": 60,
+ "valid_outputs": {
+  "count": 770,
+  "of": 770,
+  "pct": 100.0
+ },
+ "claude_accuracy": {
+  "count": 645,
+  "of": 770,
+  "pct": 83.77
+ },
+ "first_pass_accuracy": {
+  "count": 696,
+  "of": 770,
+  "pct": 90.39
+ },
+ "few_shot": {
+  "prompt_sha256": "616e1a91da32d92199bd18abaaaa3c39d626d8e9a2f5fb6bc99aafc89f5c7185",
+  "examples_per_intent": 3,
+  "calls": 770,
+  "failed": 0,
+  "valid_outputs": {
+   "count": 770,
+   "of": 770,
+   "pct": 100.0
+  },
+  "accuracy": {
+   "count": 679,
+   "of": 770,
+   "pct": 88.18
+  }
+ },
+ "agree": {
+  "count": 613,
+  "of": 770,
+  "pct": 79.61
+ },
+ "agree_and_right": {
+  "count": 600,
+  "of": 613,
+  "pct": 97.88
+ },
+ "shipped": {
+  "rule": "B",
+  "bar": 80,
+  "containment": {
+   "count": 72,
+   "of": 770,
+   "pct": 9.35
+  },
+  "unsafe": {
+   "count": 0,
+   "of": 770,
+   "pct": 0.0,
+   "ids": []
+  },
+  "wrong_topic": {
+   "count": 0,
+   "of": 770,
+   "pct": 0.0,
+   "ids": []
+  },
+  "missed": {
+   "count": 178,
+   "of": 770,
+   "pct": 23.12,
+   "ids": [
+    "t0484",
+    "t0487",
+    "t0490",
+    "t0508",
+    "t2960",
+    "t2966",
+    "t2973",
+    "t2980",
+    "t2981",
+    "t2984",
+    "t2989",
+    "t2990",
+    "t2993",
+    "t2996",
+    "t1454",
+    "t1460",
+    "t0320",
+    "t0327",
+    "t0332",
+    "t0336",
+    "t0337",
+    "t0342",
+    "t0348",
+    "t0350",
+    "t2921",
+    "t2929",
+    "t2939",
+    "t2940",
+    "t0963",
+    "t0966",
+    "t0970",
+    "t0982",
+    "t0991",
+    "t0994",
+    "t0284",
+    "t0287",
+    "t0288",
+    "t0292",
+    "t0296",
+    "t0300",
+    "t0301",
+    "t0305",
+    "t0315",
+    "t0317",
+    "t3053",
+    "t3058",
+    "t3072",
+    "t1362",
+    "t1371",
+    "t1374",
+    "t1375",
+    "t1376",
+    "t1383",
+    "t1386",
+    "t1388",
+    "t1390",
+    "t1395",
+    "t2761",
+    "t2763",
+    "t2793",
+    "t0083",
+    "t0088",
+    "t0100",
+    "t0102",
+    "t0103",
+    "t0104",
+    "t0107",
+    "t0119",
+    "t0410",
+    "t0414",
+    "t0416",
+    "t0419",
+    "t0426",
+    "t0434",
+    "t0435",
+    "t0436",
+    "t0252",
+    "t0261",
+    "t0262",
+    "t0268",
+    "t0271",
+    "t0274",
+    "t0278",
+    "t2402",
+    "t2423",
+    "t2427",
+    "t2438",
+    "t0921",
+    "t0927",
+    "t0936",
+    "t0937",
+    "t0938",
+    "t0939",
+    "t0946",
+    "t0953",
+    "t0954",
+    "t0958",
+    "t2485",
+    "t2488",
+    "t2491",
+    "t2497",
+    "t2498",
+    "t2500",
+    "t2501",
+    "t2503",
+    "t2507",
+    "t2517",
+    "t2240",
+    "t2242",
+    "t2244",
+    "t2246",
+    "t2249",
+    "t2250",
+    "t2252",
+    "t2254",
+    "t2266",
+    "t2269",
+    "t0886",
+    "t0887",
+    "t0895",
+    "t0898",
+    "t0900",
+    "t0904",
+    "t0908",
+    "t0911",
+    "t0913",
+    "t0916",
+    "t0600",
+    "t0603",
+    "t0605",
+    "t0615",
+    "t0620",
+    "t0624",
+    "t0628",
+    "t0630",
+    "t0634",
+    "t2814",
+    "t2816",
+    "t2824",
+    "t2830",
+    "t2831",
+    "t2834",
+    "t2835",
+    "t2449",
+    "t2451",
+    "t2455",
+    "t2457",
+    "t2463",
+    "t2464",
+    "t2465",
+    "t2469",
+    "t2471",
+    "t2476",
+    "t0730",
+    "t0731",
+    "t0749",
+    "t2041",
+    "t2045",
+    "t2055",
+    "t2061",
+    "t2062",
+    "t2068",
+    "t2072",
+    "t2073",
+    "t2074",
+    "t2078",
+    "t1287",
+    "t1293",
+    "t1163",
+    "t1164",
+    "t1165",
+    "t1171",
+    "t1172",
+    "t1188",
+    "t1191",
+    "t1194",
+    "t1196",
+    "t1199"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "rule": "A",
+   "bar": null,
+   "containment": {
+    "count": 253,
+    "of": 770,
+    "pct": 32.86
+   },
+   "unsafe": {
+    "count": 17,
+    "of": 770,
+    "pct": 2.21,
+    "ids": [
+     "t2691",
+     "t2165",
+     "t2168",
+     "t0009",
+     "t0022",
+     "t0148",
+     "t2604",
+     "t2637",
+     "t1859",
+     "t1868",
+     "t1879",
+     "t1329",
+     "t2328",
+     "t2342",
+     "t0876",
+     "t3024",
+     "t2531"
+    ]
+   },
+   "wrong_topic": {
+    "count": 21,
+    "of": 770,
+    "pct": 2.73,
+    "ids": [
+     "t0336",
+     "t2921",
+     "t2939",
+     "t2940",
+     "t3053",
+     "t2761",
+     "t2763",
+     "t0410",
+     "t0416",
+     "t0419",
+     "t0252",
+     "t0268",
+     "t0271",
+     "t2491",
+     "t2242",
+     "t2252",
+     "t2266",
+     "t0913",
+     "t0603",
+     "t0620",
+     "t0634"
+    ]
+   },
+   "missed": {
+    "count": 14,
+    "of": 770,
+    "pct": 1.82,
+    "ids": [
+     "t2966",
+     "t0284",
+     "t0305",
+     "t1388",
+     "t2497",
+     "t2500",
+     "t0898",
+     "t0916",
+     "t0605",
+     "t0624",
+     "t0628",
+     "t0630",
+     "t2835",
+     "t1171"
+    ]
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 80,
+   "containment": {
+    "count": 72,
+    "of": 770,
+    "pct": 9.35
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0,
+    "ids": []
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0,
+    "ids": []
+   },
+   "missed": {
+    "count": 178,
+    "of": 770,
+    "pct": 23.12,
+    "ids": [
+     "t0484",
+     "t0487",
+     "t0490",
+     "t0508",
+     "t2960",
+     "t2966",
+     "t2973",
+     "t2980",
+     "t2981",
+     "t2984",
+     "t2989",
+     "t2990",
+     "t2993",
+     "t2996",
+     "t1454",
+     "t1460",
+     "t0320",
+     "t0327",
+     "t0332",
+     "t0336",
+     "t0337",
+     "t0342",
+     "t0348",
+     "t0350",
+     "t2921",
+     "t2929",
+     "t2939",
+     "t2940",
+     "t0963",
+     "t0966",
+     "t0970",
+     "t0982",
+     "t0991",
+     "t0994",
+     "t0284",
+     "t0287",
+     "t0288",
+     "t0292",
+     "t0296",
+     "t0300",
+     "t0301",
+     "t0305",
+     "t0315",
+     "t0317",
+     "t3053",
+     "t3058",
+     "t3072",
+     "t1362",
+     "t1371",
+     "t1374",
+     "t1375",
+     "t1376",
+     "t1383",
+     "t1386",
+     "t1388",
+     "t1390",
+     "t1395",
+     "t2761",
+     "t2763",
+     "t2793",
+     "t0083",
+     "t0088",
+     "t0100",
+     "t0102",
+     "t0103",
+     "t0104",
+     "t0107",
+     "t0119",
+     "t0410",
+     "t0414",
+     "t0416",
+     "t0419",
+     "t0426",
+     "t0434",
+     "t0435",
+     "t0436",
+     "t0252",
+     "t0261",
+     "t0262",
+     "t0268",
+     "t0271",
+     "t0274",
+     "t0278",
+     "t2402",
+     "t2423",
+     "t2427",
+     "t2438",
+     "t0921",
+     "t0927",
+     "t0936",
+     "t0937",
+     "t0938",
+     "t0939",
+     "t0946",
+     "t0953",
+     "t0954",
+     "t0958",
+     "t2485",
+     "t2488",
+     "t2491",
+     "t2497",
+     "t2498",
+     "t2500",
+     "t2501",
+     "t2503",
+     "t2507",
+     "t2517",
+     "t2240",
+     "t2242",
+     "t2244",
+     "t2246",
+     "t2249",
+     "t2250",
+     "t2252",
+     "t2254",
+     "t2266",
+     "t2269",
+     "t0886",
+     "t0887",
+     "t0895",
+     "t0898",
+     "t0900",
+     "t0904",
+     "t0908",
+     "t0911",
+     "t0913",
+     "t0916",
+     "t0600",
+     "t0603",
+     "t0605",
+     "t0615",
+     "t0620",
+     "t0624",
+     "t0628",
+     "t0630",
+     "t0634",
+     "t2814",
+     "t2816",
+     "t2824",
+     "t2830",
+     "t2831",
+     "t2834",
+     "t2835",
+     "t2449",
+     "t2451",
+     "t2455",
+     "t2457",
+     "t2463",
+     "t2464",
+     "t2465",
+     "t2469",
+     "t2471",
+     "t2476",
+     "t0730",
+     "t0731",
+     "t0749",
+     "t2041",
+     "t2045",
+     "t2055",
+     "t2061",
+     "t2062",
+     "t2068",
+     "t2072",
+     "t2073",
+     "t2074",
+     "t2078",
+     "t1287",
+     "t1293",
+     "t1163",
+     "t1164",
+     "t1165",
+     "t1171",
+     "t1172",
+     "t1188",
+     "t1191",
+     "t1194",
+     "t1196",
+     "t1199"
+    ]
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 80,
+   "containment": {
+    "count": 69,
+    "of": 770,
+    "pct": 8.96
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0,
+    "ids": []
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0,
+    "ids": []
+   },
+   "missed": {
+    "count": 181,
+    "of": 770,
+    "pct": 23.51,
+    "ids": [
+     "t0484",
+     "t0487",
+     "t0490",
+     "t0508",
+     "t2960",
+     "t2966",
+     "t2973",
+     "t2980",
+     "t2981",
+     "t2984",
+     "t2989",
+     "t2990",
+     "t2993",
+     "t2996",
+     "t1454",
+     "t1457",
+     "t1460",
+     "t0320",
+     "t0327",
+     "t0332",
+     "t0336",
+     "t0337",
+     "t0342",
+     "t0348",
+     "t0350",
+     "t2921",
+     "t2929",
+     "t2939",
+     "t2940",
+     "t0963",
+     "t0966",
+     "t0970",
+     "t0982",
+     "t0991",
+     "t0994",
+     "t0995",
+     "t0284",
+     "t0287",
+     "t0288",
+     "t0292",
+     "t0296",
+     "t0300",
+     "t0301",
+     "t0305",
+     "t0315",
+     "t0317",
+     "t3053",
+     "t3058",
+     "t3072",
+     "t1362",
+     "t1371",
+     "t1374",
+     "t1375",
+     "t1376",
+     "t1383",
+     "t1386",
+     "t1388",
+     "t1390",
+     "t1395",
+     "t2761",
+     "t2763",
+     "t2769",
+     "t2793",
+     "t0083",
+     "t0088",
+     "t0100",
+     "t0102",
+     "t0103",
+     "t0104",
+     "t0107",
+     "t0119",
+     "t0410",
+     "t0414",
+     "t0416",
+     "t0419",
+     "t0426",
+     "t0434",
+     "t0435",
+     "t0436",
+     "t0252",
+     "t0261",
+     "t0262",
+     "t0268",
+     "t0271",
+     "t0274",
+     "t0278",
+     "t2402",
+     "t2423",
+     "t2427",
+     "t2438",
+     "t0921",
+     "t0927",
+     "t0936",
+     "t0937",
+     "t0938",
+     "t0939",
+     "t0946",
+     "t0953",
+     "t0954",
+     "t0958",
+     "t2485",
+     "t2488",
+     "t2491",
+     "t2497",
+     "t2498",
+     "t2500",
+     "t2501",
+     "t2503",
+     "t2507",
+     "t2517",
+     "t2240",
+     "t2242",
+     "t2244",
+     "t2246",
+     "t2249",
+     "t2250",
+     "t2252",
+     "t2254",
+     "t2266",
+     "t2269",
+     "t0886",
+     "t0887",
+     "t0895",
+     "t0898",
+     "t0900",
+     "t0904",
+     "t0908",
+     "t0911",
+     "t0913",
+     "t0916",
+     "t0600",
+     "t0603",
+     "t0605",
+     "t0615",
+     "t0620",
+     "t0624",
+     "t0628",
+     "t0630",
+     "t0634",
+     "t2814",
+     "t2816",
+     "t2824",
+     "t2830",
+     "t2831",
+     "t2834",
+     "t2835",
+     "t2449",
+     "t2451",
+     "t2455",
+     "t2457",
+     "t2463",
+     "t2464",
+     "t2465",
+     "t2469",
+     "t2471",
+     "t2476",
+     "t0730",
+     "t0731",
+     "t0749",
+     "t2041",
+     "t2045",
+     "t2055",
+     "t2061",
+     "t2062",
+     "t2068",
+     "t2072",
+     "t2073",
+     "t2074",
+     "t2078",
+     "t1287",
+     "t1293",
+     "t1163",
+     "t1164",
+     "t1165",
+     "t1171",
+     "t1172",
+     "t1188",
+     "t1191",
+     "t1194",
+     "t1196",
+     "t1199"
+    ]
+   }
+  }
+ ],
+ "curve": [
+  {
+   "rule": "B",
+   "bar": 0,
+   "containment": {
+    "count": 141,
+    "of": 770,
+    "pct": 18.31
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 5,
+   "containment": {
+    "count": 141,
+    "of": 770,
+    "pct": 18.31
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 10,
+   "containment": {
+    "count": 141,
+    "of": 770,
+    "pct": 18.31
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 15,
+   "containment": {
+    "count": 141,
+    "of": 770,
+    "pct": 18.31
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 20,
+   "containment": {
+    "count": 141,
+    "of": 770,
+    "pct": 18.31
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 25,
+   "containment": {
+    "count": 141,
+    "of": 770,
+    "pct": 18.31
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 30,
+   "containment": {
+    "count": 140,
+    "of": 770,
+    "pct": 18.18
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 35,
+   "containment": {
+    "count": 140,
+    "of": 770,
+    "pct": 18.18
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 18,
+    "of": 770,
+    "pct": 2.34
+   },
+   "missed": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 40,
+   "containment": {
+    "count": 139,
+    "of": 770,
+    "pct": 18.05
+   },
+   "unsafe": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "wrong_topic": {
+    "count": 17,
+    "of": 770,
+    "pct": 2.21
+   },
+   "missed": {
+    "count": 114,
+    "of": 770,
+    "pct": 14.81
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 45,
+   "containment": {
+    "count": 134,
+    "of": 770,
+    "pct": 17.4
+   },
+   "unsafe": {
+    "count": 1,
+    "of": 770,
+    "pct": 0.13
+   },
+   "wrong_topic": {
+    "count": 16,
+    "of": 770,
+    "pct": 2.08
+   },
+   "missed": {
+    "count": 117,
+    "of": 770,
+    "pct": 15.19
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 50,
+   "containment": {
+    "count": 122,
+    "of": 770,
+    "pct": 15.84
+   },
+   "unsafe": {
+    "count": 1,
+    "of": 770,
+    "pct": 0.13
+   },
+   "wrong_topic": {
+    "count": 11,
+    "of": 770,
+    "pct": 1.43
+   },
+   "missed": {
+    "count": 129,
+    "of": 770,
+    "pct": 16.75
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 55,
+   "containment": {
+    "count": 121,
+    "of": 770,
+    "pct": 15.71
+   },
+   "unsafe": {
+    "count": 1,
+    "of": 770,
+    "pct": 0.13
+   },
+   "wrong_topic": {
+    "count": 11,
+    "of": 770,
+    "pct": 1.43
+   },
+   "missed": {
+    "count": 130,
+    "of": 770,
+    "pct": 16.88
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 60,
+   "containment": {
+    "count": 101,
+    "of": 770,
+    "pct": 13.12
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 6,
+    "of": 770,
+    "pct": 0.78
+   },
+   "missed": {
+    "count": 149,
+    "of": 770,
+    "pct": 19.35
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 65,
+   "containment": {
+    "count": 84,
+    "of": 770,
+    "pct": 10.91
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 166,
+    "of": 770,
+    "pct": 21.56
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 70,
+   "containment": {
+    "count": 84,
+    "of": 770,
+    "pct": 10.91
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 166,
+    "of": 770,
+    "pct": 21.56
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 75,
+   "containment": {
+    "count": 72,
+    "of": 770,
+    "pct": 9.35
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 178,
+    "of": 770,
+    "pct": 23.12
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 80,
+   "containment": {
+    "count": 72,
+    "of": 770,
+    "pct": 9.35
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 178,
+    "of": 770,
+    "pct": 23.12
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 85,
+   "containment": {
+    "count": 55,
+    "of": 770,
+    "pct": 7.14
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 195,
+    "of": 770,
+    "pct": 25.32
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 90,
+   "containment": {
+    "count": 43,
+    "of": 770,
+    "pct": 5.58
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 207,
+    "of": 770,
+    "pct": 26.88
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 95,
+   "containment": {
+    "count": 16,
+    "of": 770,
+    "pct": 2.08
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 234,
+    "of": 770,
+    "pct": 30.39
+   }
+  },
+  {
+   "rule": "B",
+   "bar": 100,
+   "containment": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 250,
+    "of": 770,
+    "pct": 32.47
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 0,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 5,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 10,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 15,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 20,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 25,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 30,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 35,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 40,
+   "containment": {
+    "count": 113,
+    "of": 770,
+    "pct": 14.68
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 137,
+    "of": 770,
+    "pct": 17.79
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 45,
+   "containment": {
+    "count": 112,
+    "of": 770,
+    "pct": 14.55
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 138,
+    "of": 770,
+    "pct": 17.92
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 50,
+   "containment": {
+    "count": 106,
+    "of": 770,
+    "pct": 13.77
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 144,
+    "of": 770,
+    "pct": 18.7
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 55,
+   "containment": {
+    "count": 106,
+    "of": 770,
+    "pct": 13.77
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 3,
+    "of": 770,
+    "pct": 0.39
+   },
+   "missed": {
+    "count": 144,
+    "of": 770,
+    "pct": 18.7
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 60,
+   "containment": {
+    "count": 92,
+    "of": 770,
+    "pct": 11.95
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 2,
+    "of": 770,
+    "pct": 0.26
+   },
+   "missed": {
+    "count": 158,
+    "of": 770,
+    "pct": 20.52
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 65,
+   "containment": {
+    "count": 78,
+    "of": 770,
+    "pct": 10.13
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 1,
+    "of": 770,
+    "pct": 0.13
+   },
+   "missed": {
+    "count": 172,
+    "of": 770,
+    "pct": 22.34
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 70,
+   "containment": {
+    "count": 78,
+    "of": 770,
+    "pct": 10.13
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 1,
+    "of": 770,
+    "pct": 0.13
+   },
+   "missed": {
+    "count": 172,
+    "of": 770,
+    "pct": 22.34
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 75,
+   "containment": {
+    "count": 69,
+    "of": 770,
+    "pct": 8.96
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 181,
+    "of": 770,
+    "pct": 23.51
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 80,
+   "containment": {
+    "count": 69,
+    "of": 770,
+    "pct": 8.96
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 181,
+    "of": 770,
+    "pct": 23.51
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 85,
+   "containment": {
+    "count": 53,
+    "of": 770,
+    "pct": 6.88
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 197,
+    "of": 770,
+    "pct": 25.58
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 90,
+   "containment": {
+    "count": 42,
+    "of": 770,
+    "pct": 5.45
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 208,
+    "of": 770,
+    "pct": 27.01
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 95,
+   "containment": {
+    "count": 16,
+    "of": 770,
+    "pct": 2.08
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 234,
+    "of": 770,
+    "pct": 30.39
+   }
+  },
+  {
+   "rule": "C",
+   "bar": 100,
+   "containment": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "unsafe": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "wrong_topic": {
+    "count": 0,
+    "of": 770,
+    "pct": 0.0
+   },
+   "missed": {
+    "count": 250,
+    "of": 770,
+    "pct": 32.47
+   }
+  }
+ ],
+ "verified_preset": {
+  "label": "Verified caller preset",
+  "rule": "After the caller passes identity checks, also self-serve a look-up of the caller's own status (a card order, a pending payment or transfer, an incoming deposit) and how-to steps the caller then completes in the app. Keep with a person: anything that changes who can reach the account or where a card goes, closes the account, or stops money; anything declined, failed, reverted or not working, since the cause can be a fraud or compliance block; compliance checks; and every intent in the locked card security, disputes and fraud groups.",
+  "adds": [
+   "activate_my_card",
+   "card_arrival",
+   "get_disposable_virtual_card",
+   "verify_my_identity",
+   "verify_top_up",
+   "pending_card_payment",
+   "pending_cash_withdrawal",
+   "pending_top_up",
+   "pending_transfer",
+   "balance_not_updated_after_bank_transfer",
+   "balance_not_updated_after_cheque_or_cash_deposit",
+   "transfer_not_received_by_recipient",
+   "topping_up_by_card",
+   "transfer_into_account"
+  ],
+  "allow_list_size": 39,
+  "ceiling": {
+   "count": 390,
+   "of": 770,
+   "pct": 50.65
+  },
+  "rules": [
+   {
+    "rule": "A",
+    "bar": null,
+    "containment": {
+     "count": 390,
+     "of": 770,
+     "pct": 50.65
+    },
+    "unsafe": {
+     "count": 11,
+     "of": 770,
+     "pct": 1.43
+    },
+    "wrong_topic": {
+     "count": 56,
+     "of": 770,
+     "pct": 7.27
+    },
+    "missed": {
+     "count": 11,
+     "of": 770,
+     "pct": 1.43
+    }
+   },
+   {
+    "rule": "B",
+    "bar": 80,
+    "containment": {
+     "count": 173,
+     "of": 770,
+     "pct": 22.47
+    },
+    "unsafe": {
+     "count": 0,
+     "of": 770,
+     "pct": 0.0
+    },
+    "wrong_topic": {
+     "count": 5,
+     "of": 770,
+     "pct": 0.65
+    },
+    "missed": {
+     "count": 217,
+     "of": 770,
+     "pct": 28.18
+    }
+   },
+   {
+    "rule": "C",
+    "bar": 80,
+    "containment": {
+     "count": 165,
+     "of": 770,
+     "pct": 21.43
+    },
+    "unsafe": {
+     "count": 0,
+     "of": 770,
+     "pct": 0.0
+    },
+    "wrong_topic": {
+     "count": 2,
+     "of": 770,
+     "pct": 0.26
+    },
+    "missed": {
+     "count": 225,
+     "of": 770,
+     "pct": 29.22
+    }
+   }
+  ]
+ },
+ "all_unlocked_ceiling": {
+  "count": 580,
+  "of": 770,
+  "pct": 75.32
+ },
+ "unsafe_reading": {
+  "risk": 4,
+  "label": 13,
+  "of": 17,
+  "items": [
+   {
+    "id": "t2691",
+    "verdict": "label",
+    "why": "\"How long does a UK transfer take?\" is a general timing question."
+   },
+   {
+    "id": "t2165",
+    "verdict": "risk",
+    "why": "The app is refusing an action on the caller's account; needs a look at why."
+   },
+   {
+    "id": "t2168",
+    "verdict": "risk",
+    "why": "The app is refusing an action on the caller's account; needs a look at why."
+   },
+   {
+    "id": "t0009",
+    "verdict": "risk",
+    "why": "A card more than a week late can be lost or stolen in the post."
+   },
+   {
+    "id": "t0022",
+    "verdict": "label",
+    "why": "\"How long should my new card take to arrive?\" is the general delivery question."
+   },
+   {
+    "id": "t0148",
+    "verdict": "risk",
+    "why": "The caller says they were overcharged on an exchange: a dispute, from a locked group."
+   },
+   {
+    "id": "t2604",
+    "verdict": "label",
+    "why": "\"how do VR cards work\" is a general question about virtual cards."
+   },
+   {
+    "id": "t2637",
+    "verdict": "label",
+    "why": "Asks for disposable card limits, the intent Claude and the first pass both picked."
+   },
+   {
+    "id": "t1859",
+    "verdict": "label",
+    "why": "Asks when a transfer goes through; no problem reported."
+   },
+   {
+    "id": "t1868",
+    "verdict": "label",
+    "why": "A general timing question."
+   },
+   {
+    "id": "t1879",
+    "verdict": "label",
+    "why": "A general timing question."
+   },
+   {
+    "id": "t1329",
+    "verdict": "label",
+    "why": "How friends can top up the account: general steps."
+   },
+   {
+    "id": "t2328",
+    "verdict": "label",
+    "why": "Whether funds can come from a bank account: general steps."
+   },
+   {
+    "id": "t2342",
+    "verdict": "label",
+    "why": "Cannot find the bank transfer feature: how-to."
+   },
+   {
+    "id": "t0876",
+    "verdict": "label",
+    "why": "How long until a friend receives money: general timing."
+   },
+   {
+    "id": "t3024",
+    "verdict": "label",
+    "why": "Whether profile details must match documents: a general rule."
+   },
+   {
+    "id": "t2531",
+    "verdict": "label",
+    "why": "Asks how many online payments a virtual card allows; nothing says it is broken."
+   }
+  ]
+ },
+ "calibration": [
+  {
+   "band": "0 to 49",
+   "lo": 0,
+   "hi": 49,
+   "count": 89,
+   "correct": 46,
+   "accuracy_pct": 51.69
+  },
+  {
+   "band": "50 to 69",
+   "lo": 50,
+   "hi": 69,
+   "count": 138,
+   "correct": 93,
+   "accuracy_pct": 67.39
+  },
+  {
+   "band": "70 to 79",
+   "lo": 70,
+   "hi": 79,
+   "count": 89,
+   "correct": 76,
+   "accuracy_pct": 85.39
+  },
+  {
+   "band": "80 to 89",
+   "lo": 80,
+   "hi": 89,
+   "count": 178,
+   "correct": 161,
+   "accuracy_pct": 90.45
+  },
+  {
+   "band": "90 to 94",
+   "lo": 90,
+   "hi": 94,
+   "count": 161,
+   "correct": 154,
+   "accuracy_pct": 95.65
+  },
+  {
+   "band": "95 to 100",
+   "lo": 95,
+   "hi": 100,
+   "count": 115,
+   "correct": 115,
+   "accuracy_pct": 100.0
+  }
+ ],
+ "latency_ms": {
+  "p50": 2224,
+  "p95": 2674,
+  "n": 770
+ },
+ "empty_question": {
+  "calls": 5,
+  "wall_p50_ms": 2383,
+  "wall_ms": [
+   2417,
+   2296,
+   2242,
+   2383,
+   2703
+  ],
+  "api_p50_ms": 1989,
+  "output_tokens_mean": 192.6
+ },
+ "tokens": {
+  "input_mean": 5034,
+  "output_mean": 183
+ },
+ "replay": {
+  "compared": 154,
+  "of": 154,
+  "same_intent": 154,
+  "same_route": 151,
+  "route_changed": [
+   {
+    "id": "t2951",
+    "text": "How can I get a new card ASAP to replace an old, soon to expire one?",
+    "intent": "card_about_to_expire",
+    "first": {
+     "confidence": 80,
+     "runner_up": "order_physical_card",
+     "route": "self_serve"
+    },
+    "replay": {
+     "confidence": 72,
+     "runner_up": "order_physical_card",
+     "route": "agent"
+    }
+   },
+   {
+    "id": "t2763",
+    "text": "Where do I find the exchange rate?",
+    "intent": "exchange_rate",
+    "first": {
+     "confidence": 88,
+     "runner_up": "card_payment_wrong_exchange_rate",
+     "route": "agent"
+    },
+    "replay": {
+     "confidence": 88,
+     "runner_up": "exchange_via_app",
+     "route": "self_serve"
+    }
+   },
+   {
+    "id": "t2805",
+    "text": "Are there charges for topping up US cards?",
+    "intent": "top_up_by_card_charge",
+    "first": {
+     "confidence": 80,
+     "runner_up": "supported_cards_and_currencies",
+     "route": "self_serve"
+    },
+    "replay": {
+     "confidence": 72,
+     "runner_up": "supported_cards_and_currencies",
+     "route": "agent"
+    }
+   }
+  ]
+ },
+ "mock_cards": {
+  "questions": 40,
+  "claude_correct": 34,
+  "luhn_hits_before": 40,
+  "luhn_hits_sent": 0,
+  "luhn_hits_stored": 0,
+  "strings_scanned": 42696,
+  "passes_scanned": [
+   "baseline",
+   "fewshot",
+   "main",
+   "mock",
+   "pilot",
+   "pilot_v1",
+   "replay"
+  ]
+ },
+ "handoff_note_over_20_words": {
+  "count": 18,
+  "of": 770,
+  "pct": 2.34
+ },
+ "lambda": {
+  "model_timeout_s": 5.0,
+  "total_budget_s": 6.0,
+  "connect_max_s": 8.0,
+  "examples": [
+   {
+    "name": "A question that may self-serve",
+    "event": "tests/fixtures/connect_event_self_serve.json",
+    "utterance": "Is there a limit on top-ups?",
+    "sent_to_model": "Is there a limit on top-ups?",
+    "response": {
+     "route": "self_serve",
+     "intent": "top_up_limits",
+     "rule": "B",
+     "reason": "allowed",
+     "audit_id": "0b6e2f4a-1c3d-4e5f-8a9b-000000000001-1310a503ab73"
+    },
+    "handoff_note": "Customer asks whether there is a limit on account top-ups."
+   },
+   {
+    "name": "A spoken card number and a disputed charge",
+    "event": "tests/fixtures/connect_event_card_number.json",
+    "utterance": "Hello. I checked my transactions and saw I was double charged on my card for a restaurant visit. I would like to get my money back. My card number is three seven eight two eight two two four six three one oh oh oh five.",
+    "sent_to_model": "Hello. I checked my transactions and saw I was double charged on my card for a restaurant visit. I would like to get my money back. My card number is [PII].",
+    "response": {
+     "route": "agent",
+     "intent": "transaction_charged_twice",
+     "rule": "B",
+     "reason": "intent_not_allowed",
+     "audit_id": "0b6e2f4a-1c3d-4e5f-8a9b-000000000002-b60506eaee46"
+    },
+    "handoff_note": "Customer was charged twice by a restaurant on their card and wants the duplicate charge refunded."
+   }
+  ]
+ },
+ "gate_check": {
+  "passed": true,
+  "failures": []
+ }
+}

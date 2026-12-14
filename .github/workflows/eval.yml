@@ -1,0 +1,43 @@
+name: eval
+
+# No model call, no AWS, no secret. Re-scores the saved outputs and blocks a merge when the gate
+# gets unsafe or the page's numbers drift from the data.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install test tools
+        run: |
+          pip install -r requirements-dev.txt
+          npm ci
+
+      - name: pytest (gate, Lambda, redaction, the check itself)
+        run: python -m pytest tests -q
+
+      - name: vitest (same gate cases in TypeScript, page scoring)
+        run: npx vitest run
+
+      - name: Gate check (fails on a locked intent or unsafe containment over the bar)
+        run: python -I scripts/score.py --check
+
+      - name: Audit chain matches a rebuild
+        run: python -I scripts/audit.py --check
+
+      - name: Site builds
+        run: npm run build

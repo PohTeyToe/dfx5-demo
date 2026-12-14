@@ -1,0 +1,6 @@
+{
+ "rule": "B",
+ "bar": 80,
+ "unsafe_bar": 0,
+ "why": "Rule B at a confidence bar of 80. The bar was fixed at 80 before any result was seen. The unsafe bar (0 unsafe containments) was also picked before the run. Lower bars score better on this set, but choosing one after seeing the test results would be tuning on the test set."
+}

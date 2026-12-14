@@ -1,0 +1,43 @@
+{
+ "mock": true,
+ "label": "Verified caller preset",
+ "note": "Added 2026-12-10 after a reviewer pointed out that the shipped list keeps every account intent with a person even after identity checks. Written from the rule below, intent by intent, before its numbers were computed. A proposal, not any bank's policy. Applied on top of allowlist.json; locked groups stay locked.",
+ "rule": "After the caller passes identity checks, also self-serve a look-up of the caller's own status (a card order, a pending payment or transfer, an incoming deposit) and how-to steps the caller then completes in the app. Keep with a person: anything that changes who can reach the account or where a card goes, closes the account, or stops money; anything declined, failed, reverted or not working, since the cause can be a fraud or compliance block; compliance checks; and every intent in the locked card security, disputes and fraud groups.",
+ "adds": [
+  {"intent": "activate_my_card", "reason": "The caller already holds the card; activation is a standard self-service step after identity checks."},
+  {"intent": "card_arrival", "reason": "Look-up of the caller's own card order and its delivery status."},
+  {"intent": "get_disposable_virtual_card", "reason": "Issues a single-use virtual card in the app; no money moves and nothing is posted."},
+  {"intent": "verify_my_identity", "reason": "Tells the caller which identity steps are still open on their account."},
+  {"intent": "verify_top_up", "reason": "Status of the verification step on the caller's own top-up."},
+  {"intent": "pending_card_payment", "reason": "Status look-up of a pending payment; nothing is changed."},
+  {"intent": "pending_cash_withdrawal", "reason": "Status look-up of a pending withdrawal; nothing is changed."},
+  {"intent": "pending_top_up", "reason": "Status look-up of a pending top-up; nothing is changed."},
+  {"intent": "pending_transfer", "reason": "Status look-up of a pending transfer; nothing is changed."},
+  {"intent": "balance_not_updated_after_bank_transfer", "reason": "Status look-up of an incoming transfer the caller expects."},
+  {"intent": "balance_not_updated_after_cheque_or_cash_deposit", "reason": "Status look-up of a deposit the caller made."},
+  {"intent": "transfer_not_received_by_recipient", "reason": "Status look-up of the caller's outgoing transfer; a trace request still goes to a person."},
+  {"intent": "topping_up_by_card", "reason": "Money goes into the caller's own account; the caller follows the steps in the app."},
+  {"intent": "transfer_into_account", "reason": "Money goes into the caller's own account; the caller follows the steps in the app."}
+ ],
+ "kept_with_agent": [
+  {"intent": "card_linking", "reason": "Adding an outside card to the account is a common takeover path."},
+  {"intent": "get_physical_card", "reason": "Sends a card to an address; a common takeover path."},
+  {"intent": "edit_personal_details", "reason": "Changes who can reach the account."},
+  {"intent": "terminate_account", "reason": "Closes the account."},
+  {"intent": "lost_or_stolen_phone", "reason": "A device with banking access is gone; needs security checks."},
+  {"intent": "unable_to_verify_identity", "reason": "The identity check itself failed."},
+  {"intent": "verify_source_of_funds", "reason": "A compliance check."},
+  {"intent": "card_not_working", "reason": "Not working; the cause can be a fraud block."},
+  {"intent": "contactless_not_working", "reason": "Not working; the cause can be a fraud block."},
+  {"intent": "virtual_card_not_working", "reason": "Not working; the cause can be a fraud block."},
+  {"intent": "cancel_transfer", "reason": "Stops a movement of money."},
+  {"intent": "beneficiary_not_allowed", "reason": "A refused payee; the cause can be fraud screening."},
+  {"intent": "declined_card_payment", "reason": "Declined; the cause can be a fraud block."},
+  {"intent": "declined_cash_withdrawal", "reason": "Declined; the cause can be a fraud block."},
+  {"intent": "declined_transfer", "reason": "Declined; the cause can be a fraud or compliance block."},
+  {"intent": "failed_transfer", "reason": "Failed; the cause can be a fraud or compliance block."},
+  {"intent": "top_up_failed", "reason": "Failed; the cause can be a fraud block."},
+  {"intent": "top_up_reverted", "reason": "Reverted; the cause can be a fraud block."},
+  {"intent": "reverted_card_payment?", "reason": "Reverted; the cause can be a fraud block or a merchant dispute."}
+ ]
+}

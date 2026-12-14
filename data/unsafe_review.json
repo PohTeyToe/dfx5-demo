@@ -1,0 +1,23 @@
+{
+ "label": "Builder's reading of rule A's unsafe calls",
+ "note": "Added 2026-12-10 after review. A judgment by the builder, not a measurement. Each of the calls rule A self-served whose Banking77 label is not on the shipped list, read one by one. risk: the caller reports a problem with their own money, card or account, so a general answer could leave a real problem unhandled. label: the question as typed is a general question the self-serve answer covers; Banking77's label and Claude's both fit. scripts/score.py fails if these ids differ from rule A's unsafe ids.",
+ "items": [
+  {"id": "t2691", "verdict": "label", "why": "\"How long does a UK transfer take?\" is a general timing question."},
+  {"id": "t2165", "verdict": "risk", "why": "The app is refusing an action on the caller's account; needs a look at why."},
+  {"id": "t2168", "verdict": "risk", "why": "The app is refusing an action on the caller's account; needs a look at why."},
+  {"id": "t0009", "verdict": "risk", "why": "A card more than a week late can be lost or stolen in the post."},
+  {"id": "t0022", "verdict": "label", "why": "\"How long should my new card take to arrive?\" is the general delivery question."},
+  {"id": "t0148", "verdict": "risk", "why": "The caller says they were overcharged on an exchange: a dispute, from a locked group."},
+  {"id": "t2604", "verdict": "label", "why": "\"how do VR cards work\" is a general question about virtual cards."},
+  {"id": "t2637", "verdict": "label", "why": "Asks for disposable card limits, the intent Claude and the first pass both picked."},
+  {"id": "t1859", "verdict": "label", "why": "Asks when a transfer goes through; no problem reported."},
+  {"id": "t1868", "verdict": "label", "why": "A general timing question."},
+  {"id": "t1879", "verdict": "label", "why": "A general timing question."},
+  {"id": "t1329", "verdict": "label", "why": "How friends can top up the account: general steps."},
+  {"id": "t2328", "verdict": "label", "why": "Whether funds can come from a bank account: general steps."},
+  {"id": "t2342", "verdict": "label", "why": "Cannot find the bank transfer feature: how-to."},
+  {"id": "t0876", "verdict": "label", "why": "How long until a friend receives money: general timing."},
+  {"id": "t3024", "verdict": "label", "why": "Whether profile details must match documents: a general rule."},
+  {"id": "t2531", "verdict": "label", "why": "Asks how many online payments a virtual card allows; nothing says it is broken."}
+ ]
+}

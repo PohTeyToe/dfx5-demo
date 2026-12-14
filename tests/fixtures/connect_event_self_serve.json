@@ -1,0 +1,28 @@
+{
+ "Details": {
+  "ContactData": {
+   "Attributes": {},
+   "Channel": "CHAT",
+   "ContactId": "0b6e2f4a-1c3d-4e5f-8a9b-000000000001",
+   "CustomerEndpoint": {
+    "Address": "+15555550100",
+    "Type": "TELEPHONE_NUMBER"
+   },
+   "InitialContactId": "0b6e2f4a-1c3d-4e5f-8a9b-000000000001",
+   "InitiationMethod": "INBOUND",
+   "InstanceARN": "arn:aws:connect:ca-central-1:000000000000:instance/00000000-0000-0000-0000-000000000000",
+   "LanguageCode": "en-US",
+   "PreviousContactId": "0b6e2f4a-1c3d-4e5f-8a9b-000000000001",
+   "Queue": null,
+   "SystemEndpoint": {
+    "Address": "+15555550199",
+    "Type": "TELEPHONE_NUMBER"
+   }
+  },
+  "Parameters": {
+   "utterance": "Is there a limit on top-ups?",
+   "first_pass_intent": "top_up_limits"
+  }
+ },
+ "Name": "ContactFlowEvent"
+}
